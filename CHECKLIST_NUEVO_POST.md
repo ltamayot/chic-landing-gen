@@ -158,34 +158,31 @@ H2: Conclusión
 
 ## 📊 SCHEMAS Y METADATA
 
-### 8. Agregar a `blogPostsSEO.ts`
-```typescript
-"tu-nuevo-slug": {
-  slug: "tu-nuevo-slug",
-  title: "Título optimizado con keyword | SAORI",
-  metaDescription: "Meta description 150-155 caracteres con CTA",
-  keywords: [
-    "keyword principal",
-    "keyword secundaria 1",
-    "keyword secundaria 2",
-    "long tail keyword 1",
-    "long tail keyword 2",
-    // ... más keywords
-  ],
-  category: "Medicina Integrativa", // o "Medicina Funcional" o "Medicina Tradicional China"
-  publishDate: "2024-11-XX...", // ISO 8601 format
-  modifiedDate: "2024-11-XX...",
-  readingTime: "PT10M", // PT[minutos]M
-  author: "Dra. Sara Tamayo",
-  faqs: [
-    {
-      question: "¿Pregunta común 1?",
-      answer: "Respuesta completa y detallada de 50-100 palabras..."
-    },
-    // 4-6 FAQs total
-  ]
-}
+### 8. Crear el archivo del artículo
+Crear `content/blog/tu-nuevo-slug.md` (el nombre del archivo es la URL):
+
+```markdown
+---
+title: "Título visible del artículo"
+seoTitle: "Título optimizado con keyword | SAORI"
+description: "Meta description 150-155 caracteres con CTA"
+excerpt: "Resumen para la tarjeta del blog"
+category: Medicina Integrativa
+author: Sara Tamayo
+image: /blog/imagen-principal.jpg
+publishDate: 2027-01-15T08:00:00-05:00
+readingTime: PT10M
+keywords:
+  - keyword principal
+faqs:
+  - question: "¿Pregunta común?"
+    answer: "Respuesta completa de 50-100 palabras"
+---
+
+Contenido en Markdown o HTML.
 ```
+
+Obligatorios: `title`, `description`, `category`, `author`, `image` y `publishDate`. Si falta alguno, la compilación se detiene e indica cuál. Agrega `featured: true` solo al artículo destacado.
 
 ### 9. FAQs (4-6 preguntas)
 - [ ] Usar preguntas reales de AnswerThePublic
@@ -203,10 +200,9 @@ H2: Conclusión
 - [ ] Todas optimizadas (< 200KB)
 - [ ] Alt text descriptivo en todas
 
-### 11. Agregar al Blog Index
-- [ ] Actualizar array `blogPosts` en `src/pages/Blog.tsx`
-- [ ] Agregar al `featuredBlog` si es destacado
-- [ ] Importar imágenes necesarias
+### 11. Índice del blog
+- [ ] Guardar las imágenes en `public/blog/`
+- El artículo aparece solo en `/blog` y en el sitemap
 
 ---
 
@@ -242,7 +238,6 @@ H2: Conclusión
 ## 📈 POST-PUBLICACIÓN
 
 ### 14. Después de Publicar
-- [ ] Actualizar `sitemap.xml` con nueva URL
 - [ ] Notificar a Google Search Console (submit sitemap)
 - [ ] Compartir en redes sociales
 - [ ] Agregar enlaces desde posts antiguos relacionados

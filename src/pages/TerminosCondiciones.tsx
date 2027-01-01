@@ -1,9 +1,15 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 
 const TerminosCondiciones = () => {
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Términos y Condiciones | SAORI"
+        description="Términos y condiciones de uso de los servicios de SAORI - Medicina Integrativa en Bogotá."
+        url="/terminos-condiciones"
+      />
       <Navigation />
       
       {/* Content */}

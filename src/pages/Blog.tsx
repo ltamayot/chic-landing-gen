@@ -1,85 +1,18 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, User, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { blogPosts, formatDate } from "@/lib/blog";
 
-import blogHeroImage from "@/assets/blog-hero.jpg";
-import blogTcmImage from "@/assets/blog-tcm.jpg";
-import blogFunctionalImage from "@/assets/blog-functional.jpg";
-import blogFertilityImage from "@/assets/blog-fertility.jpg";
-import blogWellnessImage from "@/assets/blog-wellness.jpg";
-import blogAcneMtcImage from "@/assets/blog-acne-mtc.jpg";
-import blogFatigaImage from "@/assets/blog-fatiga.jpg";
-import blogEmocionesHero from "@/assets/blog-emociones-hero.jpg";
-import blogVitaminaDHero from "@/assets/blog-vitamina-d-hero.jpg";
-import blogVitaminaDSol from "@/assets/blog-vitamina-d-sol.jpg";
-import blogPostnatalHero from "@/assets/blog-postnatal-hero.jpg";
+const featuredBlog = blogPosts.find((post) => post.featured) ?? blogPosts[0];
+const otherPosts = blogPosts.filter((post) => post !== featuredBlog);
 
 const Blog = () => {
-  const navigate = useNavigate();
   const [visibleBlogs, setVisibleBlogs] = useState(8);
-
-  const featuredBlog = {
-    id: 0,
-    title: "Acné y Medicina Tradicional China: Una Mirada Integral para Sanar la Piel",
-    excerpt: "El acné es uno de los problemas de piel más comunes y frustrantes, y muchas veces se aborda solo desde lo superficial. Sin embargo, la Medicina Tradicional China (MTC) nos enseña que la piel refleja el estado interno de nuestro organismo. Los brotes, la inflamación y las manchas son señales de desequilibrios más profundos que podemos corregir al mirar el cuerpo como un sistema interconectado.",
-    author: "Sara Tamayo",
-    date: "15 de Octubre, 2024",
-    category: "Medicina Tradicional China",
-    image: blogAcneMtcImage,
-    slug: "acne-medicina-tradicional-china-mirada-integral"
-  };
-
-  const blogPosts = [
-    {
-      id: 1,
-      title: "El arte de cuidar a la madre: sabiduría postnatal desde la Medicina China y la Medicina Funcional",
-      excerpt: "En muchas culturas, el nacimiento de un bebé se celebra como el inicio de una nueva vida. Pero pocas reconocen con tanta profundidad como la Medicina Tradicional China que también nace una madre.",
-      author: "Sara Tamayo",
-      date: "5 de Noviembre, 2024",
-      category: "Medicina Integrativa",
-      image: blogPostnatalHero,
-      slug: "cuidado-madre-postnatal-medicina-china-funcional"
-    },
-    {
-      id: 2,
-      title: "Vitamina D: la hormona del sol y su papel en la energía vital",
-      excerpt: "Durante los últimos años, la vitamina D ha pasado de ser vista como un simple nutriente para los huesos a considerarse una hormona esencial para la salud integral. Sus efectos van mucho más allá del sistema óseo.",
-      author: "Sara Tamayo",
-      date: "30 de Octubre, 2024",
-      category: "Medicina Funcional",
-      image: blogVitaminaDSol,
-      slug: "vitamina-d-hormona-sol-energia-vital"
-    },
-    {
-      id: 3,
-      title: "Las Emociones desde la Medicina China: Cuando el Cuerpo Habla lo que el Alma Siente",
-      excerpt: "En Medicina Tradicional China (MTC), cada emoción tiene una energía propia que circula a través del cuerpo. No se ve como algo 'mental', sino como una fuerza que puede nutrir o desequilibrar los órganos.",
-      author: "Sara Tamayo",
-      date: "25 de Octubre, 2024",
-      category: "Medicina Tradicional China",
-      image: blogEmocionesHero,
-      slug: "emociones-medicina-china-cuerpo-alma"
-    },
-    {
-      id: 4,
-      title: "Fatiga Crónica: Causas, Tratamiento y Abordaje Integrativo desde la Medicina Funcional y la Medicina China",
-      excerpt: "Sentirse cansado después de un día intenso es normal. Pero cuando el agotamiento se vuelve constante, dormir ya no recupera y la energía nunca alcanza, hablamos de fatiga crónica.",
-      author: "Sara Tamayo",
-      date: "20 de Octubre, 2024",
-      category: "Medicina Integrativa",
-      image: blogFatigaImage,
-      slug: "fatiga-cronica-tratamiento-medicina-funcional-china"
-    }
-  ];
-
-  const handleBlogClick = (slug: string) => {
-    navigate(`/blog/${slug}`);
-  };
 
   const showMoreBlogs = () => {
     setVisibleBlogs(prev => prev + 8);
@@ -174,13 +107,15 @@ const Blog = () => {
               </div>
               
               <Button 
+                asChild
                 variant="secondary" 
                 size="lg"
                 className="group bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg"
-                onClick={() => handleBlogClick(featuredBlog.slug)}
               >
-                Leer Artículo
-                <ChevronRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <Link to={`/blog/${featuredBlog.slug}`} onClick={() => window.scrollTo(0, 0)}>
+                  Leer Artículo
+                  <ChevronRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -200,11 +135,10 @@ const Blog = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {blogPosts.slice(0, visibleBlogs).map((post) => (
+            {otherPosts.map((post, index) => (
               <article 
-                key={post.id} 
-                className="bg-background rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group border border-border/20"
-                onClick={() => handleBlogClick(post.slug)}
+                key={post.slug} 
+                className={`relative bg-background rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group border border-border/20 ${index < visibleBlogs ? "" : "hidden"}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img 
@@ -223,7 +157,9 @@ const Blog = () => {
                   </Badge>
                   
                   <h3 className="text-lg font-semibold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
-                    {post.title}
+                    <Link to={`/blog/${post.slug}`} onClick={() => window.scrollTo(0, 0)} className="after:absolute after:inset-0">
+                      {post.title}
+                    </Link>
                   </h3>
                   
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -237,7 +173,7 @@ const Blog = () => {
                     </div>
                     <div className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
-                      <span>{post.date}</span>
+                      <span>{formatDate(post.publishDate)}</span>
                     </div>
                   </div>
                 </div>
@@ -246,7 +182,7 @@ const Blog = () => {
           </div>
 
           {/* Show More Button */}
-          {visibleBlogs < blogPosts.length && (
+          {visibleBlogs < otherPosts.length && (
             <div className="text-center mt-12">
               <Button 
                 variant="outline" 
