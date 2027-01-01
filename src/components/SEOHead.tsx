@@ -58,7 +58,7 @@ const SEOHead = ({
           name: "SAORI - Medicina Integrativa",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.saori.com.co/logo.png",
+            url: "https://www.saori.com.co/favicon.svg",
           },
         },
         datePublished: publishDate,
@@ -123,7 +123,7 @@ const SEOHead = ({
           addressCountry: "CO",
         },
         priceRange: "$$",
-        telephone: "+57-XXX-XXXXXXX",
+        telephone: "+57 310 7539221",
       }
     : null;
 
@@ -135,10 +135,10 @@ const SEOHead = ({
     description:
       "Centro de medicina integrativa que combina Medicina Tradicional China y Medicina Funcional para un cuidado personalizado y holístico",
     url: "https://www.saori.com.co",
-    logo: "https://www.saori.com.co/logo.png",
+    logo: "https://www.saori.com.co/favicon.svg",
     sameAs: [
-      "https://www.instagram.com/saori",
-      "https://www.facebook.com/saori",
+      "https://www.instagram.com/dra.saratamayo",
+      "https://www.tiktok.com/@saratamayomd",
     ],
     address: {
       "@type": "PostalAddress",
